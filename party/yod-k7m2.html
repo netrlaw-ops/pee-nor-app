@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ยอดเข้าชม ปาร์ตี้ปีใหม่ 2570</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#4a0716">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600;700&family=Pattaya&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#ffb8bf;color:#4a0716;font:400 17px/1.6 Anuphan,"Sukhumvit Set",sans-serif}
+main{max-width:640px;margin:auto;padding:24px 16px 40px}
+h1{font:400 34px/1.25 Pattaya,cursive;margin:0}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#4a0716;border-radius:20px;overflow:hidden;margin:18px 0 26px}
+.big div{background:#c8102e;color:#fff5e6;padding:16px 18px}
+.big b{display:block;font:400 54px/1.15 Pattaya,cursive;color:#ffcf33}
+.big span{font-weight:600}
+h2{font:400 25px/1.3 Pattaya,cursive;margin:0 0 6px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{text-align:right;font-weight:600;padding:6px 0;border-bottom:2px solid}
+th:first-child,td:first-child{text-align:left;white-space:nowrap}
+td{padding:9px 0;text-align:right;border-bottom:1px solid rgb(74 7 22/.22)}
+td.bar{width:42%;padding:0 12px}
+td.bar i{display:block;height:14px;border-radius:7px;background:#c8102e;min-width:2px}
+button{min-height:50px;width:100%;margin:22px 0 12px;border:0;border-radius:14px;background:#4a0716;color:#fff5e6;font:inherit;font-weight:600;cursor:pointer}
+button:focus-visible{outline:3px solid #c8102e;outline-offset:3px}
+label{display:flex;gap:10px;align-items:center;min-height:48px;font-weight:600}
+input{width:22px;height:22px;accent-color:#c8102e;flex:none}
+p{margin:6px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>ยอดเข้าชม ปาร์ตี้ปีใหม่ 2570</h1>
+<p id="when" role="status">กำลังโหลดยอด</p>
+<div class="big"><div><span>ผู้เข้าชมทั้งหมด</span><b id="p">–</b>เครื่อง</div><div><span>เปิดแอพทั้งหมด</span><b id="o">–</b>ครั้ง</div></div>
+<h2>รายวัน</h2>
+<table><thead><tr><th>วันที่</th><th></th><th>เครื่อง</th><th>ครั้ง</th></tr></thead><tbody id="days"></tbody></table>
+<button id="re">โหลดยอดใหม่</button>
+<label><input type="checkbox" id="own">ไม่นับการเปิดจากเครื่องนี้</label>
+<p>นับเป็นเครื่อง คนเดียวเปิดสองเครื่องจะนับเป็นสอง</p>
+</main>
+<script>
+const $=i=>document.getElementById(i),at='https://abacus.jasoncameron.dev/get/peemai2570-party/',START=Date.UTC(2026,11,30),DAY=864e5;
+const get=async k=>{const r=await fetch(at+k,{credentials:'omit',cache:'no-store'});if(r.status===404)return 0;if(!r.ok)throw r.status;return(await r.json()).value};
+const f=n=>n.toLocaleString('th-TH');
+async function load(){$('re').disabled=true;$('when').textContent='กำลังโหลดยอด';
+  try{const now=Date.now()+252e5,today=Math.floor(now/DAY)*DAY,ds=[];for(let d=today;d>=START&&ds.length<10;d-=DAY)ds.push(d);
+    const key=d=>new Date(d).toISOString().slice(0,10).replaceAll('-',''),[p,o,...r]=await Promise.all([get('people'),get('open'),...ds.flatMap(d=>[get('people-'+key(d)),get('open-'+key(d))])]);
+    $('p').textContent=f(p);$('o').textContent=f(o);const top=Math.max(1,...ds.map((_,i)=>r[i*2]));
+    $('days').replaceChildren(...ds.map((d,i)=>{const t=document.createElement('tr'),c=x=>{const e=document.createElement('td');e.textContent=x;return e},b=document.createElement('td'),g=document.createElement('i');b.className='bar';g.style.width=r[i*2]/top*100+'%';b.append(g);t.append(c(new Date(d).toLocaleDateString('th-TH',{day:'numeric',month:'short',timeZone:'UTC'})+(i?'':' (วันนี้)')),b,c(f(r[i*2])),c(f(r[i*2+1])));return t}));
+    $('when').textContent='อัปเดตเมื่อ '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'})+' น.'}
+  catch{$('when').textContent='โหลดยอดไม่ได้ตอนนี้ รอสักครู่แล้วกดโหลดใหม่'}
+  setTimeout(()=>$('re').disabled=false,3000)}
+try{if(localStorage.getItem('ny-owner')===null)localStorage.setItem('ny-owner','1');$('own').checked=!!localStorage.getItem('ny-owner')}catch{}
+$('own').onchange=e=>{try{localStorage.setItem('ny-owner',e.target.checked?'1':'')}catch{}};
+$('re').onclick=load;load();setInterval(()=>document.hidden||load(),120000);
+</script>
+</body>
+</html>
