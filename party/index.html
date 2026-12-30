@@ -75,13 +75,12 @@ textarea{resize:vertical;line-height:1.6}
 #reh{flex:none;white-space:nowrap;padding:0 16px}
 #snd{padding:0;width:50px;flex:none}
 .inv{display:inline-flex;align-items:center;justify-content:center;gap:8px}
-#ctl .inv{margin-top:8px;padding:0 20px}
+#ctl .inv{flex:none;white-space:nowrap;padding:0 16px}
+@media(max-width:379px){#ctl .inv,#reh{padding:0 11px}#ctl .inv{gap:6px}}
 .inv svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #more .inv{grid-column:1/-1}
 #snd svg{width:24px;height:24px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #snd[aria-pressed=true] .off,#snd[aria-pressed=false] .on{display:none}
-#prov{width:auto;max-width:190px;min-width:0;font-weight:600;color:var(--cream);background-color:var(--deep);border-color:#ff8f86;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23fff5e6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-#prov option,#prov optgroup{color:#4a0716;background:#fff}
 #ctl button{background:var(--sun);color:var(--deep)}
 #ctl button.alt{background:var(--deep);color:var(--cream);box-shadow:inset 0 0 0 2px #ff8f86}
 #countdown :focus-visible{outline-color:#fff}
@@ -121,8 +120,7 @@ textarea{resize:vertical;line-height:1.6}
 
 </div>
 <div id="ctl">
-  <div class="row"><button id="reh">ซ้อมนับ</button><button id="snd" class="alt" aria-pressed="false" aria-label="เปิดเสียง"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5M21 9.500l-5 5"/></svg></button><select id="prov" aria-label="ฉากหลังตามจังหวัด"></select></div>
-  <button id="invite" class="alt inv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M7.500 7.500 12 3l4.500 4.500M6 11.500H5v9h14v-9h-1"/></svg>ชวนเพื่อนเล่น</button>
+  <div class="row"><button id="reh">ซ้อมนับ</button><button id="snd" class="alt" aria-pressed="false" aria-label="เปิดเสียง"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5M21 9.500l-5 5"/></svg></button><button id="invite" class="alt inv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M7.500 7.500 12 3l4.500 4.500M6 11.500H5v9h14v-9h-1"/></svg>ชวนเพื่อนเล่น</button></div>
   <p style="margin-top:8px"><span id="spot"></span><span id="hint"> · แตะท้องฟ้าเพื่อจุดพลุ</span></p>
 </div>
 </div>
@@ -802,17 +800,16 @@ const scenes={
  whale:()=>m1+m2+pa('M0 652C200 616 420 640 640 632S1000 616 1200 640V800H0Z','#125239')+mp([[640,508,.8],[570,574,1],[630,654,1.24]],([x,y,s],i)=>bush(x-150*s,y+22,.8*s,'#1c6b4c')+bush(x+90*s,y+30,.7*s,'#1c6b4c')+gp(x,y,s,pa('M-196 4C-176 -4 -150 -6 -130 -14C-90 -44 -20 -62 50 -56C116 -50 166 -28 172 -2C176 22 150 32 110 34C20 38 -80 34 -130 14C-152 14 -180 16 -196 4Z',[fa,mi,ne][i])+pa('M-130 14C-80 34 20 38 110 34C150 32 176 22 172 -2C120 18 -40 24 -130 -2Z','#000','opacity=".2"')+st('M170 -2C140 8 110 8 84 2','#000',4,'opacity=".35"')+ci(104,-20,5,'#2b0510')))+mp([[360,700,1],[450,716,.8],[820,706,1],[250,690,1.2],[960,700,1.3]],([x,y,s])=>bush(x,y,s,'#1c6b4c')),
  mosque:()=>town+gp(600,650,1.02,mp([-172,-122,122,172],(x,i)=>re(x-8,i%3?-190:-160,16,i%3?190:160,CR)+pa(`M${x-13} ${i%3?-190:-160}H${x+13}V${i%3?-198:-168}H${x-13}ZM${x-9} ${i%3?-198:-168}C${x-14} ${i%3?-216:-186} ${x-4} ${i%3?-222:-192} ${x} ${i%3?-238:-208}C${x+4} ${i%3?-222:-192} ${x+14} ${i%3?-216:-186} ${x+9} ${i%3?-198:-168}Z`,GO))+re(-150,-84,300,84,CR)+ha('M-72 -96C-86 -156 -30 -180 0 -224C30 -180 86 -156 72 -96Z',GO)+re(-80,-98,160,16,CR)+st('M0 -224V-246',GO,4)+mp([-116,-76,76,116],x=>pa(`M${x-14} 0V-38C${x-14} -54 ${x-6} -60 ${x} -68C${x+6} -60 ${x+14} -54 ${x+14} -38V0Z`,mi))+pa('M-28 0V-46C-28 -68 -12 -76 0 -90C12 -76 28 -68 28 -46V0Z',ne)+gp(-100,-84,.42,pa('M-72 0C-86 -56 -30 -80 0 -118C30 -80 86 -56 72 0Z',GO))+gp(100,-84,.42,pa('M-72 0C-86 -56 -30 -80 0 -118C30 -80 86 -56 72 0Z',GO)))+palm(360,654,1,1)+palm(850,654,1.05,-1)+re(0,648,1200,14,ba)+sea(660)};
 let prov=provs[0],started=false;
-function setProv(p){prov=p;const s=$('stage').style,z=zone[p.z];['s0','s1','s2','tn','far','mid','near','bank','w0','w1'].forEach((k,i)=>s.setProperty('--'+k,z[i+1]));$('scene').innerHTML=scenes[p.m](p.z);$('prov').value=p.n;$('spot').textContent=p.c;if(started){thumbs();paint()}}
-/* ใช้ตำแหน่งได้เฉพาะเมื่อที่ที่เปิดแอพอนุญาต ถ้าไม่ได้ก็เลือกจังหวัดเอง */
+function setProv(p){prov=p;const s=$('stage').style,z=zone[p.z];['s0','s1','s2','tn','far','mid','near','bank','w0','w1'].forEach((k,i)=>s.setProperty('--'+k,z[i+1]));$('scene').innerHTML=scenes[p.m](p.z);$('spot').textContent=p.c;if(started){thumbs();paint()}}
+/* ฉากเปลี่ยนเองตามตำแหน่งที่เปิด ถ้าใช้ตำแหน่งไม่ได้จะเป็นฉากกรุงเทพฯ */
 const nearest=(a,b)=>{const c=Math.cos(a*Math.PI/180),d=p=>Math.hypot(p.a-a,(p.b-b)*c),t=provs.filter(p=>p.z!=='O').reduce((x,y)=>d(y)<d(x)?y:x);return d(t)<1.6?t:provs.at(-1)};
-const locate=()=>new Promise(ok=>navigator.geolocation.getCurrentPosition(g=>{const p=nearest(g.coords.latitude,g.coords.longitude);S.prov={n:p.n,by:'gps'};save();setProv(p);ok(true)},()=>ok(false),{timeout:12000,maximumAge:6e5}));
+const locate=()=>new Promise(ok=>navigator.geolocation.getCurrentPosition(g=>{const p=nearest(g.coords.latitude,g.coords.longitude);S.prov={n:p.n,by:'gps',at:Date.now()};save();setProv(p);ok(true)},()=>ok(false),{timeout:12000,maximumAge:6e5}));
 async function placeStart(){
-  $('prov').replaceChildren(...Object.entries(zone).map(([k,z])=>{const g=document.createElement('optgroup');g.label=z[0];g.append(...provs.filter(p=>p.z===k).sort((a,b)=>a.n.localeCompare(b.n,'th')).map(p=>new Option(p.n,p.n)));return g}));
-  setProv(provs.find(p=>p.n===S.prov?.n)||provs[0]);
-  let st='denied';try{st=(await navigator.permissions.query({name:'geolocation'})).state}catch{}
+  const got=S.prov?.by==='gps'?S.prov:null;setProv(provs.find(p=>p.n===got?.n)||provs[0]);
+  let st='prompt';try{st=(await navigator.permissions.query({name:'geolocation'})).state}catch{}
   if(st==='denied'||!navigator.geolocation)return;
-  $('prov').prepend(new Option('ใช้ตำแหน่งปัจจุบัน','@'));$('prov').value=prov.n;if(S.prov?.by!=='me')locate()}
-$('prov').onchange=async e=>{const v=e.target.value;if(v==='@'){$('spot').textContent='กำลังหาตำแหน่ง';if(!await locate()){setProv(prov);$('spot').textContent='หาตำแหน่งไม่ได้ เลือกจังหวัดเองได้เลย'}return}S.prov={n:v,by:'me'};save();setProv(provs.find(p=>p.n===v))};
+  /* เครื่องที่ถามสิทธิ์ทุกครั้ง ไม่ต้องถามซ้ำภายใน 12 ชั่วโมง */
+  if(st==='granted'||!(Date.now()-got?.at<432e5))locate()}
 
 /* ---------- เสียง ---------- */
 let ac=null,lastBoom=0;
