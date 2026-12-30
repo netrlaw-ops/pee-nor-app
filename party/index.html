@@ -64,6 +64,10 @@ textarea{resize:vertical;line-height:1.6}
 #ctl .row{justify-content:center;flex-wrap:nowrap;gap:8px}
 #reh{flex:none;white-space:nowrap;padding:0 16px}
 #snd{padding:0;width:50px;flex:none}
+.inv{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+#ctl .inv{margin-top:8px;padding:0 20px}
+.inv svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#more .inv{grid-column:1/-1}
 #snd svg{width:24px;height:24px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #snd[aria-pressed=true] .off,#snd[aria-pressed=false] .on{display:none}
 #prov{width:auto;max-width:190px;min-width:0;font-weight:600;color:var(--cream);background-color:var(--deep);border-color:#ff8f86;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23fff5e6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
@@ -108,6 +112,7 @@ textarea{resize:vertical;line-height:1.6}
 </div>
 <div id="ctl">
   <div class="row"><button id="reh">ซ้อมนับ</button><button id="snd" class="alt" aria-pressed="false" aria-label="เปิดเสียง"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5M21 9.500l-5 5"/></svg></button><select id="prov" aria-label="ฉากหลังตามจังหวัด"></select></div>
+  <button id="invite" class="alt inv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M7.500 7.500 12 3l4.500 4.500M6 11.500H5v9h14v-9h-1"/></svg>ชวนเพื่อนเล่น</button>
   <p style="margin-top:8px"><span id="spot"></span><span id="hint"> · แตะท้องฟ้าเพื่อจุดพลุ</span></p>
 </div>
 </div>
@@ -433,7 +438,7 @@ dialog::backdrop{background:rgba(58,4,16,.82)}
   <div class="hd"><h2 id="sh-t">ส่งการ์ด</h2><button class="x" data-x aria-label="ปิด"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div id="sendtop"><img id="mini" alt="การ์ดที่จะส่ง"><div><p id="who2"></p><div class="seg" role="group" aria-label="แบบการ์ดที่จะส่ง"><button id="k-jpg" aria-pressed="true">รูปนิ่ง</button><button id="k-gif" aria-pressed="false">ขยับได้</button></div></div></div>
   <button id="save" hidden>ส่งเลย</button>
-  <div id="more"><button id="copyi" class="alt">คัดลอกรูปไปวาง</button><button id="copym" class="alt">คัดลอกข้อความ</button></div>
+  <div id="more"><button id="copyi" class="alt">คัดลอกรูปไปวาง</button><button id="copym" class="alt">คัดลอกข้อความ</button><button id="invite2" class="alt inv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M7.500 7.500 12 3l4.500 4.500M6 11.500H5v9h14v-9h-1"/></svg>ชวนให้มาเล่นด้วย</button></div>
   <p id="tip" aria-live="polite"></p>
   <div id="deck" hidden><p id="nth" aria-live="polite"></p><div class="chips" id="folk" role="group" aria-label="เลือกการ์ดของแต่ละคน"></div><button id="next">ส่งแล้ว ไปคนถัดไป</button><button id="zip" class="alt" hidden>บันทึกทุกใบเป็น .zip</button></div>
 </dialog>
@@ -1210,6 +1215,13 @@ $('save').onclick=async()=>{const f=ready;if(!f){tip('กำลังเตร�
   if(dl)try{await dl.save({filename:f.name,data:f});tip(mouse?'ได้ไฟล์แล้ว แนบหรือลากไปวางในแชตได้เลย':'เลือกแอพที่จะส่งได้เลย');return}catch(e){tip(why(e));return}
   if(top0){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);tip('เบราว์เซอร์นี้ส่งตรงไม่ได้ เลยบันทึกเป็นไฟล์ให้แทน');return}
   tip('ที่นี่ส่งตรงไม่ได้ ใช้ “คัดลอกรูปไปวาง” แทนได้')};
+/* ส่งต่อ: ส่งลิงก์สาธารณะพร้อมข้อความเชิญ ถ้าเปิดหน้าต่างเลือกแอพไม่ได้ให้คัดลอกแทน */
+const APP='https://netrlaw-ops.github.io/pee-nor-app/party/?openExternalBrowser=1';
+const inviteText=()=>{const d=new Date(),wait=d.getMonth()>5,y=d.getFullYear()+(wait?544:543);return(wait?`ใกล้ปีใหม่แล้ว 🐑✨\nมานับถอยหลังสู่ปี ${y} ด้วยกัน`:`สวัสดีปีใหม่ ${y} 🐑✨\nมาฉลองปีใหม่ด้วยกัน`)+'\n\n🎆 แตะท้องฟ้าจุดพลุ\n🎁 สุ่มชื่อจับของขวัญ\n💌 ทำการ์ดอวยพรใส่ชื่อ\n\nเปิดเล่นได้เลย ไม่ต้องล็อกอิน ส่งต่อได้ตามสบาย 💛'};
+async function invite(){const text=inviteText(),say=t=>$('sheet').open?tip(t):toast(t);
+  if(navigator.share&&!(document.featurePolicy?.features?.().includes('web-share')&&!document.featurePolicy.allowsFeature('web-share')))try{await navigator.share({title:'ปาร์ตี้ปีใหม่',text,url:APP});return}catch(e){if(e?.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text+'\n👉 '+APP);say('คัดลอกคำเชิญพร้อมลิงก์แล้ว วางในแชตได้เลย')}catch{if(top0)prompt('คัดลอกลิงก์นี้ไปส่งต่อได้เลย',APP);else say('คัดลอกไม่ได้ในหน้านี้ เปิดแอพจากลิงก์สาธารณะแล้วกดชวนอีกครั้ง')}}
+$('invite').onclick=$('invite2').onclick=invite;
 $('copyi').onclick=async()=>{const b=$('copyi');try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob(render(S.look,data(person()),1),'image/png')})]);note(b,'คัดลอกรูปแล้ว');tip('เปิดแชต กดค้างที่ช่องพิมพ์ แล้วเลือกวาง')}catch{note(b,'คัดลอกไม่ได้');tip('เครื่องนี้คัดลอกรูปจากหน้านี้ไม่ได้ ให้กดค้างที่รูปการ์ดแทน')}};
 async function makeGif(){const id=++job,b=$('save');b.disabled=true;try{tip('กำลังทำการ์ดขยับได้');const{GIFEncoder,quantize,applyPalette}=await import('https://cdn.jsdelivr.net/npm/gifenc@1.0.3/dist/gifenc.esm.js');
   const N=20,w=540,h=675,base=render(S.look,data(person()),.5,{nofx:true,solid:true}),e=document.createElement('canvas');e.width=w;e.height=h;const c=e.getContext('2d',{willReadFrequently:true}),g=GIFEncoder();let pal;
