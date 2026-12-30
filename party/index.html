@@ -132,6 +132,17 @@ body.play nav{display:none}
 #g-top li em{font:400 25px/1 var(--show);font-variant-numeric:tabular-nums}
 #g-top li.me{background:var(--sun);border-radius:12px;border:0;padding:6px 10px}
 #g-top input{min-height:42px;padding:4px 10px}
+#g-top li.mine{background:#ffe59a;border-radius:12px;border:0}
+#lg .th .seg{margin:0;width:190px;flex:none}
+#lg .th .seg button{min-height:38px;font-size:15px;padding:0 4px}
+#g-post{background:#ffdfe2;border-radius:16px;padding:10px 14px 12px}
+#g-post div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#g-post small{display:block;margin-top:6px;font-size:14px;line-height:1.4}
+#g-put{padding:0 18px}
+#g-say{margin:8px 0 0;text-align:center;font-weight:600;color:#b00d28}
+#g-say:empty{display:none}
+#g-put:disabled{opacity:.55}
+#g-big{display:block;width:max-content;margin:10px auto 0;padding:8px 12px;color:#b00d28;font-weight:600}
 #g-no{padding:10px 0;color:#7d3b46}
 #lg .act{display:grid;grid-template-columns:3fr 2fr;gap:10px;position:sticky;bottom:-22px;margin:14px -18px -22px;padding:10px 18px 20px;background:var(--cream)}
 #lg .act button{padding:0 6px}
@@ -609,8 +620,11 @@ dialog::backdrop{background:rgba(58,4,16,.82)}
   <div class="goal" id="lg-goal" hidden></div>
   <div id="lg-in"><ul class="kinds"><li data-k="o"><b>+10</b>โคมส้ม</li><li data-k="f"><b>+20</b>โคมแดง</li><li data-k="g"><b>+50</b>โคมทอง</li><li data-k="t" class="tm"><b>+3 วิ</b>โคมเวลา</li><li data-k="p" class="bad"><b>−30</b>โคมม่วง</li></ul><p>แตะโคมให้ทันใน 40 วินาที สอยติดกันคะแนนคูณได้ถึง 4 เท่า แตะพลาดหรือโดนโคมม่วง คอมโบหลุด</p></div>
   <div id="lg-out" hidden><p id="g-ti"></p><p id="g-sc">0</p><p id="g-de"></p></div>
-  <div class="th"><h3>ตารางอันดับ</h3></div>
+  <form id="g-post" hidden><label for="g-name">ขึ้นบอร์ดรวมด้วยชื่อ</label><div><input id="g-name" maxlength="16" autocomplete="off" placeholder="ชื่อเล่น"><button id="g-put">ขึ้นบอร์ด</button></div><small>ทุกคนที่เปิดแอพจะเห็นชื่อนี้ ใช้ชื่อเล่นก็พอ</small></form>
+  <p id="g-say" role="status"></p>
+  <div class="th"><h3>ตารางอันดับ</h3><div class="seg" id="g-tab" role="group" aria-label="เลือกตาราง" hidden><button data-b="all">ทุกคน</button><button data-b="me">เครื่องนี้</button></div></div>
   <p id="g-no">ยังไม่มีใครขึ้นอันดับ มาเป็นคนแรกกัน</p><ol id="g-top"></ol>
+  <a id="g-big" href="board.html" target="_blank" rel="noopener" hidden>เปิดบอร์ดเต็มจอ</a>
   <p id="lg-tip" aria-live="polite"></p>
   <div class="act"><button id="g-go">เริ่มเล่น</button><button id="g-dare" class="alt">ชวนมาแข่ง</button></div>
 </dialog>
@@ -1564,7 +1578,12 @@ async function invite(){const text=inviteText(),say=t=>$('sheet').open?tip(t):to
 $('invite').onclick=$('invite2').onclick=invite;
 /* ---------- เกมสอยโคมลอย ---------- */
 const lgo=()=>{const t=S.lan;if(!t||!Array.isArray(t.top))S.lan={top:[],name:'',snd:true};S.lan.top=S.lan.top.filter(x=>x&&Number.isFinite(x.s)).slice(0,10);return S.lan};
-const LGD=40,LG={on:false};const lgBeat=Math.max(0,Math.min(99999,parseInt(new URLSearchParams(location.search).get('beat'))||0));
+const LGD=40,LG={on:false};/* บอร์ดรวมออนไลน์: เพิ่มคะแนนได้อย่างเดียวผ่านฟังก์ชันที่ตรวจชื่อและคะแนนก่อน กุญแจนี้เป็นชนิดเปิดเผยได้ */
+const LB='https://tuxjxymdajqlatcryjmb.supabase.co/rest/v1/rpc/',LBK='sb_publishable_T7OsULoTgraZ0gRQ4G_vHg_EVablBPh',lbOn=location.hostname==='netrlaw-ops.github.io';
+const lbDev=()=>{let d='';try{d=localStorage.getItem('ny-dev')||''}catch{}if(!/^[0-9a-f-]{36}$/.test(d)){d=lbDev.d||crypto.randomUUID();try{localStorage.setItem('ny-dev',d)}catch{}}return lbDev.d=d};
+async function lbCall(f,b){const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(LB+f,{method:'POST',headers:{apikey:LBK,'content-type':'application/json'},body:JSON.stringify(b),signal:c.signal,credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)throw r.status;return await r.json()}finally{clearTimeout(t)}}
+const lgPlay=new URLSearchParams(location.search).has('play');
+const lgBeat=Math.max(0,Math.min(99999,parseInt(new URLSearchParams(location.search).get('beat'))||0));
 const LK={o:{p:10,c:['#ff8a2a','#ffc65a','#fff0bf'],g:'255 180 80'},f:{p:20,c:['#e8344e','#ff8a6b','#ffe0b8'],g:'255 120 100'},g:{p:50,c:['#f0a800','#ffe04a','#fffbd6'],g:'255 225 90'},t:{p:10,c:['#1fae93','#8df0d8','#f2fffb'],g:'120 255 220'},p:{p:-30,c:['#451a86','#8a4fd6','#cfa6ff'],g:'170 90 255'}};
 /* วาดโคมครั้งเดียวแล้วใช้ซ้ำ */
 const lgSp={};function lgSprite(k){if(lgSp[k])return lgSp[k];const{c:q,g:gl}=LK[k],c=document.createElement('canvas');c.width=200;c.height=250;const g=c.getContext('2d'),D='#4a0716';
@@ -1655,11 +1674,24 @@ function lgOpen(out){const o=lgo(),d=$('lg');$('lg-in').hidden=!!out;$('lg-out')
   const gb=$('lg-goal');gb.hidden=!(LG.dare&&lgBeat);gb.innerHTML='';if(!gb.hidden){const b=document.createElement('b');b.textContent=lgBeat.toLocaleString('en');b.style.fontSize='26px';gb.append(out?(LG.passed?'ชนะคำท้า ':'ยังไม่ผ่านคำท้า '):'มีคำท้ามา ทำให้เกิน ',b,' คะแนน')}
   if(out){$('g-ti').textContent=LT.filter(x=>LG.s>=x[0]).at(-1)[1]+(LG.rank===1&&o.top.length>1?' อันดับ 1!':'');$('g-de').textContent=`สอยได้ ${LG.hit} โคม · คอมโบสูงสุด ${LG.best} · โดนโคมม่วง ${LG.bad}`;
     const e=$('g-sc'),t0=performance.now(),to=LG.s;if(still||!to)e.textContent=to.toLocaleString('en');else{const f=t=>{const k=Math.min(1,(t-t0)/900);e.textContent=Math.round(to*(1-(1-k)**3)).toLocaleString('en');if(k<1&&d.open)requestAnimationFrame(f);else e.textContent=to.toLocaleString('en')};requestAnimationFrame(f)}}
-  lgTable(out);if(!d.open)d.showModal();d.scrollTop=0;if(out)$('g-go').focus({preventScroll:true})}
-function lgTable(out){const o=lgo();$('g-no').hidden=!!o.top.length;
-  $('g-top').replaceChildren(...o.top.map((x,i)=>{const l=document.createElement('li'),r=document.createElement('b'),e=document.createElement('em');r.textContent=['🥇','🥈','🥉'][i]||i+1;e.textContent=x.s.toLocaleString('en');let n;
-    if(out&&x===LG.me){l.className='me';n=document.createElement('input');n.maxLength=16;n.placeholder='ใส่ชื่อคนเล่น';n.setAttribute('aria-label','ชื่อคนเล่น');n.value=x.n;n.oninput=()=>{x.n=o.name=n.value.trim().slice(0,16);save()};n.onkeydown=k=>{if(k.key==='Enter')n.blur()}}else{n=document.createElement('span');n.textContent=x.n||'ไม่ใส่ชื่อ'}
-    l.append(r,n,e);return l}))}
+  lbSay('');if(out){LG.posted=false;$('g-name').value=o.name||''}LG.tab??='all';lgTable(out);if(!d.open)d.showModal();clearInterval(lbT);if(lbOn){lbLoad();lbT=setInterval(()=>{if(!d.open){clearInterval(lbT);return}if(!document.hidden&&LG.tab!=='me')lbLoad()},20000)}d.scrollTop=0;$('g-go').focus({preventScroll:true})}
+const medal=i=>['🥇','🥈','🥉'][i]||i+1;
+function lgRow(i,name,score,cls){const l=document.createElement('li'),r=document.createElement('b'),n=document.createElement('span'),e=document.createElement('em');r.textContent=medal(i);n.textContent=name||'ไม่ใส่ชื่อ';e.textContent=score.toLocaleString('en');if(cls)l.className=cls;l.append(r,n,e);return l}
+function lgTable(out){const o=lgo(),all=lbOn&&LG.tab!=='me',no=$('g-no'),box=$('g-top');
+  $('g-tab').hidden=$('g-big').hidden=!lbOn;$('g-tab').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.b==='all')===all));
+  $('g-post').hidden=!(out&&lbOn&&LG.s>=10&&!LG.posted);
+  if(all){const L=LG.board;no.hidden=!!L?.length;no.textContent=L?'ยังไม่มีใครขึ้นบอร์ด มาเป็นคนแรกกัน':LG.bad0?'โหลดบอร์ดไม่ได้ตอนนี้ แตะ “ทุกคน” เพื่อลองใหม่':'กำลังโหลดบอร์ด';box.replaceChildren(...(L||[]).map((x,i)=>lgRow(i,x.name,x.score,x.mine?'mine':'')));return}
+  no.hidden=!!o.top.length;no.textContent='ยังไม่มีใครขึ้นอันดับ มาเป็นคนแรกกัน';
+  box.replaceChildren(...o.top.map((x,i)=>{const l=lgRow(i,x.n,x.s);if(out&&x===LG.me){l.className=lbOn?'mine':'me';if(!lbOn){const n=document.createElement('input');n.maxLength=16;n.placeholder='ใส่ชื่อคนเล่น';n.setAttribute('aria-label','ชื่อคนเล่น');n.value=x.n;n.oninput=()=>{x.n=o.name=n.value.trim().slice(0,16);save()};n.onkeydown=k=>{if(k.key==='Enter')n.blur()};l.children[1].replaceWith(n)}}return l}))}
+let lbT=0;async function lbLoad(){if(!lbOn)return;try{LG.board=await lbCall('lantern_board',{p_device:lbDev(),p_limit:20});LG.bad0=false}catch{LG.bad0=true}if($('lg').open)lgTable(!$('lg-out').hidden)}
+const lbSay=t=>$('g-say').textContent=t;
+const lbWhy={name:'ใส่ชื่อเล่นก่อนนะ',word:'ชื่อนี้ขึ้นบอร์ดไม่ได้ ลองใช้ชื่อเล่นอื่น',slow:'ส่งถี่ไปนิด รอสัก 15 วินาทีแล้วกดใหม่',many:'เครื่องนี้ใช้ชื่อบนบอร์ดครบแล้ว ลองใช้ชื่อเดิม',score:'คะแนนรอบนี้ขึ้นบอร์ดไม่ได้'};
+$('g-name').oninput=e=>{const o=lgo();o.name=e.target.value.trim().slice(0,16);if(LG.me)LG.me.n=o.name;save();if(LG.tab==='me')lgTable(true)};
+$('g-post').onsubmit=async e=>{e.preventDefault();const b=$('g-put'),n=$('g-name').value.trim(),run=LG.run;if(b.disabled)return;if(!n){lbSay(lbWhy.name);$('g-name').focus();return}b.disabled=true;lbSay('กำลังส่งขึ้นบอร์ด');
+  try{const r=await lbCall('lantern_submit',{p_device:lbDev(),p_name:n,p_score:LG.s,p_combo:LG.best,p_hits:LG.hit});if(run!==LG.run)return;if(!r.ok){lbSay(lbWhy[r.why]||lbWhy.score);return}
+    LG.posted=true;LG.tab='all';$('g-name').blur();lbSay(`ขึ้นบอร์ดแล้ว อันดับ ${r.place} จาก ${r.total}${r.best>LG.s?` (สถิติเดิมของชื่อนี้ ${r.best.toLocaleString('en')})`:''}`);if(r.place<=3){lgWin();if(!still)puff(70)}await lbLoad();$('g-top').querySelector('.mine')?.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'})}
+  catch{lbSay('ส่งไม่สำเร็จ เช็กอินเทอร์เน็ตแล้วกดอีกครั้ง')}finally{b.disabled=false}};
+$('g-tab').onclick=e=>{const b=e.target.closest('button');if(!b)return;LG.tab=b.dataset.b;if(LG.tab==='all'){if(!LG.board)LG.bad0=false;lbLoad()}lgTable(!$('lg-out').hidden)};
 function lgSnd(){const v=lgo().snd;$('g-snd').setAttribute('aria-pressed',v);$('g-snd').setAttribute('aria-label',v?'ปิดเสียงเกม':'เปิดเสียงเกม')}
 $('g-snd').onclick=()=>{lgo().snd=!lgo().snd;audio();save();lgSnd()};
 $('g-x').onclick=()=>{lgQuit();lgOpen()};
@@ -1669,7 +1701,7 @@ $('lg').addEventListener('click',e=>{if(e.target===$('lg')||e.target.closest('[d
 $('g-dare').onclick=async()=>{const o=lgo(),out=!$('lg-out').hidden&&LG.s,s=out?LG.s:o.top[0]?.s||0,url=APP+(s?'&beat='+s:''),text=(s?`🏮 เกมสอยโคมลอย ทำได้ ${s.toLocaleString('en')} คะแนน${out?` คอมโบ ${LG.best}`:''}\nแซงได้ไหม`:'🏮 มาแข่งสอยโคมลอยกัน')+` มีเวลา ${LGD} วินาที ระวังโคมม่วงตัวร้าย 😈`;
   if(navigator.share&&!(document.featurePolicy?.features?.().includes('web-share')&&!document.featurePolicy.allowsFeature('web-share')))try{await navigator.share({title:'เกมสอยโคมลอย',text,url});return}catch(e){if(e?.name==='AbortError')return}
   try{await navigator.clipboard.writeText(text+'\n👉 '+url);lgTip('คัดลอกคำท้าพร้อมลิงก์แล้ว วางในแชตได้เลย')}catch{if(top0)prompt('คัดลอกลิงก์นี้ไปท้าได้เลย',url);else lgTip('คัดลอกไม่ได้ในหน้านี้ เปิดจากลิงก์สาธารณะแล้วกดอีกครั้ง')}};
-function lgReady(){$('lg-b').prepend(Object.assign(new Image(),{alt:'',src:lgSprite('o').toDataURL()}));document.querySelectorAll('#lg .kinds [data-k]').forEach(l=>l.prepend(Object.assign(new Image(),{alt:'',src:lgSprite(l.dataset.k).toDataURL()})));if(lgBeat){LG.dare=true;lgOpen()}}
+function lgReady(){$('lg-b').prepend(Object.assign(new Image(),{alt:'',src:lgSprite('o').toDataURL()}));document.querySelectorAll('#lg .kinds [data-k]').forEach(l=>l.prepend(Object.assign(new Image(),{alt:'',src:lgSprite(l.dataset.k).toDataURL()})));if(lgBeat)LG.dare=true;if(lgBeat||lgPlay)lgOpen()}
 $('copyi').onclick=async()=>{const b=$('copyi');try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob(render(S.look,data(person()),1),'image/png')})]);note(b,'คัดลอกรูปแล้ว');tip('เปิดแชต กดค้างที่ช่องพิมพ์ แล้วเลือกวาง')}catch{note(b,'คัดลอกไม่ได้');tip('เครื่องนี้คัดลอกรูปจากหน้านี้ไม่ได้ ให้กดค้างที่รูปการ์ดแทน')}};
 async function makeGif(){const id=++job,b=$('save');b.disabled=true;try{tip('กำลังทำการ์ดขยับได้');const{GIFEncoder,quantize,applyPalette}=await import('https://cdn.jsdelivr.net/npm/gifenc@1.0.3/dist/gifenc.esm.js');
   const N=20,w=540,h=675,base=render(S.look,data(person()),.5,{nofx:true,solid:true}),e=document.createElement('canvas');e.width=w;e.height=h;const c=e.getContext('2d',{willReadFrequently:true}),g=GIFEncoder();let pal;
