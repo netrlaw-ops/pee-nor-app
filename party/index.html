@@ -54,7 +54,7 @@ textarea{resize:vertical;line-height:1.6}
 #clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:680px;margin:clamp(4px,1.4vh,14px) auto 0}
 #clock b{display:block;font:400 clamp(58px,min(19vw,14vh),124px)/1.12 var(--show)}
 #clock span{font-weight:600}
-#big{display:none;font:400 clamp(150px,min(52vw,38vh),340px)/1.05 var(--show)}
+#big{display:none;font:400 clamp(120px,min(46vw,30vh),300px)/1.05 var(--show);color:var(--sun)}
 #happy{display:none}
 #happy b{display:block;font:400 clamp(52px,min(15vw,13vh),118px)/1.25 var(--show)}
 #happy i{display:block;font:400 clamp(96px,min(33vw,26vh),230px)/1 var(--show);color:var(--sun)}
@@ -69,6 +69,12 @@ textarea{resize:vertical;line-height:1.6}
 #flash.go{animation:flash 1.6s ease-out}
 @keyframes flash{from{opacity:.75}}
 [data-m=ten] :is(#clock,#head),[data-m=happy] :is(#clock,#head){display:none}
+#tt{display:none;line-height:1.2}
+#tt small{display:block;font-size:17px;font-weight:600}
+#tt b{display:inline-block;font:400 clamp(52px,min(16vw,11vh),104px)/1.15 var(--show);font-variant-numeric:tabular-nums}
+#tt b i{display:inline-block;width:.56em;font-style:normal;text-align:center}
+#tt b i.c{width:.3em}
+[data-m=ten] #tt{display:block}
 [data-m=ten] #big,[data-m=happy] #happy{display:block}
 #ctl{position:absolute;inset:auto 0 0;padding:0 16px 18px;text-align:center}
 #ctl .row{justify-content:center;flex-wrap:nowrap;gap:8px}
@@ -162,6 +168,7 @@ body.play nav{display:none}
 <div id="time">
   <h1 id="head">นับถอยหลังสู่ปี <span class="be">2570</span></h1>
   <div id="clock" role="timer"><div><b id="cd">0</b><span>วัน</span></div><div><b id="chh">00</b><span>ชั่วโมง</span></div><div><b id="cm">00</b><span>นาที</span></div><div><b id="cs">00</b><span>วินาที</span></div></div>
+  <div id="tt" aria-hidden="true"><small>31 ธันวาคม <span class="be1"></span></small><b>23:59:50</b></div>
   <div id="big" aria-live="assertive">10</div>
   <div id="happy"><b>สวัสดีปีใหม่</b><i class="be">2570</i><span id="bless"></span></div>
 
@@ -998,7 +1005,7 @@ $('snd').onclick=()=>{S.sound=!S.sound;if(!S.sound)hush();audio();sndUI();beep(6
 
 /* ---------- นาฬิกา ---------- */
 let reh=0,lastBig=null;const two=n=>String(n).padStart(2,'0');
-function big(n){if(n===lastBig)return;lastBig=n;$('big').textContent=n;beep(n>3?520:780)}
+function big(n){if(n===lastBig)return;lastBig=n;$('big').textContent=n;document.querySelector('#tt .be1').textContent=BE-(new Date().getMonth()||reh?1:0);$('tt').querySelector('b').innerHTML=[...`23:59:${two(60-n)}`].map(c=>`<i${c===':'?' class="c"':''}>${c}</i>`).join('');beep(n>3?520:780)}
 function mode(m){const s=$('stage');if(s.dataset.m===m)return;s.dataset.m=m;if(m!=='clock'&&$('lg').open&&!reh)$('lg').close();show=m==='happy'?1:0;feast(!!show);if(!show)hush();if(m!=='ten')lastBig=null}
 function tick(){
   const now=new Date(),n=+now;
