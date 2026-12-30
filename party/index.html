@@ -157,6 +157,16 @@ body.play nav{display:none}
 #stage[data-m=happy]:not([data-play]) #happy b{text-shadow:0 0 26px rgb(255 214 150/.45),0 3px 0 rgb(74 7 22/.5)}
 #ctl :is(#lg-b,.row){transition:opacity .7s,visibility .7s}
 #stage[data-open] #ctl :is(#lg-b,.row){opacity:0;visibility:hidden}
+/* นาทีสุดท้ายก่อนปีใหม่: ฟ้าค่อย ๆ มืด */
+#stage[data-m=ten]:not([data-play]) #night{opacity:var(--nq,0)}
+#stage[data-m=ten]:not([data-play])>.land{filter:brightness(calc(1 - .4*var(--nq,0)))}
+#cue{display:none;min-height:1.5em;padding:0 12px;font-weight:600;font-size:clamp(18px,5vw,26px);line-height:1.5;text-shadow:0 0 6px #6d0c24,0 1px 3px #4a0716}
+[data-m=ten] #cue{display:block}
+#stage[data-m=ten] #big{text-shadow:0 0 34px rgb(255 178 50/calc(.7*var(--nq,0)))}
+#stage[data-eve] #lg-b{opacity:0;visibility:hidden}
+#stage[data-eve] #reh{display:none}
+#stage[data-eve] #snd[aria-pressed=false]{animation:sndhint 1.2s ease-in-out infinite}
+@keyframes sndhint{50%{background-color:#a3162f;box-shadow:inset 0 0 0 2px #ffcf33,0 0 0 7px rgb(255 207 51/.5)}}
 #countdown :focus-visible{outline-color:#fff}
 </style>
 <section class="view" id="countdown" aria-label="นับถอยหลัง">
@@ -191,6 +201,7 @@ body.play nav{display:none}
   <div id="clock" role="timer"><div><b id="cd">0</b><span>วัน</span></div><div><b id="chh">00</b><span>ชั่วโมง</span></div><div><b id="cm">00</b><span>นาที</span></div><div><b id="cs">00</b><span>วินาที</span></div></div>
   <div id="tt" aria-hidden="true"><small>31 ธันวาคม <span class="be1"></span></small><b>23:59:50</b></div>
   <div id="big" aria-live="assertive">10</div>
+  <span id="cue"></span>
   <div id="happy"><b>สวัสดีปีใหม่</b><i class="be">2570</i><span id="bless"></span></div>
 
 </div>
@@ -891,7 +902,7 @@ function burst(x,y,big,want){if(!want&&!bag.length)bag=shuffle(Object.keys(shape
 function frame(t){
   if(view!=='countdown'||document.hidden){run=false;return}
   nxPace(t-last);const dt=Math.min((t-last)/1000,.05),nx=nxOn();last=t;cx.clearRect(0,0,W,H);cx.lineCap='round';if(nx){nxBegin(dt);nxRun(t,dt)}
-  fete(t,dt);if(t>nextAuto){nextAuto=t+(party?t<nxQuiet?650:pace()[0]:2600);launch(W*(.12+Math.random()*.76),H*(show?.08+Math.random()*.4:.36+Math.random()*.16))}
+  fete(t,dt);if(t>nextAuto){nextAuto=t+(party?t<nxQuiet?650:pace()[0]:nxEve?lastBig>30?2000:lastBig>10?1200:9e3:2600);launch(W*(.12+Math.random()*.76),H*(show?.08+Math.random()*.4:.36+Math.random()*.16))}
   rockets=rockets.filter(r=>{r.t+=dt*(r.o?3.4:1.5);const e=1-(1-r.t)**2,x=r.x+(r.tx-r.x)*e,y=r.y+(r.ty-r.y)*e;if(r.t>=1){burst(r.tx,r.ty,r.o?.big,r.o?.k);return false}cx.strokeStyle='#ffe27a';cx.lineWidth=3;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x-(r.tx-r.x)*.07*(1-r.t),y+22*(1-r.t)+4);cx.stroke();if(nx&&Math.random()<dt*34)spark(x,y,rnd1(-9,9),rnd1(10,46),'#ffcf33',{d:2.1,g:60,w:.7});return true});
   const k=Math.exp(-2.6*dt);
   sparks=sparks.filter(p=>{p.l-=dt*p.d;if(p.l<=0)return false;p.vx*=k;p.vy=p.vy*k+p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;const al=Math.min(1,p.l*1.8)*(p.tw&&p.l<.75&&Math.random()<p.tw*.55?.12:1);cx.globalAlpha=al;if(nx&&!nxLow){const z=(3+p.l*4)*p.w;nxG.globalAlpha=al*.8;nxG.drawImage(nxDot(p.c),p.x/3-z/2,p.y/3-z/2,z,z)}cx.strokeStyle=p.c;cx.lineWidth=(1.5+p.l*2)*p.w;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x-p.vx*.13,p.y-p.vy*.13);cx.stroke();return true});
@@ -920,7 +931,7 @@ const waves=[
  ()=>nxFountain(),()=>nxCrowns(),()=>nxFall(),()=>nxFan(),()=>nxBarrage()];
 /* ---------- โชว์เที่ยงคืน: แสงเรือง น้ำพุไฟ น้ำตกไฟ และฉากเปิด 26 วินาที ---------- */
 const nxC=document.createElement('canvas'),nxG=nxC.getContext('2d'),nxTint={};let nxJets=[],nxLights=[],nxLag=0,nxLow=false,nxOpenT=0,nxQuiet=0;
-const nxOn=()=>party&&!LG.on;
+const nxOn=()=>(party||nxEve)&&!LG.on;
 const nxHalo=c=>nxTint[c]??=(()=>{const k=document.createElement('canvas');k.width=k.height=128;const g=k.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,c+'aa');r.addColorStop(.35,c+'44');r.addColorStop(1,c+'00');g.fillStyle=r;g.fillRect(0,0,128,128);return k})();
 const nxDots={},nxDot=c=>nxDots[c]??=(()=>{const k=document.createElement('canvas');k.width=k.height=16;const g=k.getContext('2d'),r=g.createRadialGradient(8,8,0,8,8,8);r.addColorStop(0,c+'cc');r.addColorStop(.3,c+'66');r.addColorStop(1,c+'00');g.fillStyle=r;g.fillRect(0,0,16,16);return k})();
 /* เครื่องช้าให้ลดแสงเรืองเอง ภาพจะได้ไม่กระตุก */
@@ -939,18 +950,27 @@ const nxFan=()=>{for(let i=0;i<11;i++){go(i*150,.06+i*.088,.42-Math.sin(i/10*Mat
 const nxCrowns=()=>[[0,.5,.24,true],[500,.2,.36],[700,.8,.36]].forEach(([ms,x,y,b])=>go(ms,x,y,{k:'crown',big:!!b}));
 const nxBarrage=()=>{for(let i=0;i<26;i++)go(i*105,rnd1(.05,.95),rnd1(.06,.5),{big:i%7===6,k:i>21?'crown':i%4?null:'glitter'})};
 /* ฉากเปิด: เริ่มพร้อมวินาทีที่ขึ้นปีใหม่ */
-function nxOpen(live){const now=performance.now(),at=(s,f)=>later.push({at:now+s*1000,f:()=>nxOn()&&f()});nxQuiet=now+25000;nextWave=now+25500;
+function nxOpen(live){const now=performance.now(),at=(s,f)=>later.push({at:now+s*1000,f:()=>party&&!LG.on&&f()});nxQuiet=now+25000;nextWave=now+25500;
   burst(W*.5,H*.32,true,'crown');nxLight(W*.5,H*.32,'#ffe27a',H*.7);
   at(.45,()=>{burst(W*.2,H*.42,false,'glitter');burst(W*.8,H*.42,false,'glitter')});at(1.2,nxFan);at(4.4,waves[4]);at(6.8,nxFountain);at(11.4,nxFall);at(14.6,waves[2]);at(17.4,nxCrowns);at(18.6,waves[5]);at(20.6,nxBarrage);
   if(live&&!still){$('stage').dataset.open='';clearTimeout(nxOpenT);nxOpenT=setTimeout(nxShut,24500);try{navigator.vibrate?.([120,70,120,70,320])}catch{}}}
 function nxShut(){clearTimeout(nxOpenT);delete $('stage').dataset.open}
 function nxClear(){nxJets=[];nxLights=[];nxQuiet=0;nxShut()}
+/* นาทีสุดท้าย: เวลาจริงเริ่มที่ 60 ซ้อมเริ่มที่ 10 (เติม ?minute ท้ายลิงก์เพื่อซ้อมเต็มนาที) */
+const nxPrac=new URLSearchParams(location.search).has('minute')?60:10;let nxEve=0;
+function nxEveSet(on){nxEve=on?1:0;const s=$('stage');if(on&&!reh)s.dataset.eve='';else delete s.dataset.eve;if(!on){$('cue').textContent='';return}if(!still)wake();if(!reh&&view!=='countdown')toast('ใกล้ปีใหม่แล้ว ⏰ แตะ “นับถอยหลัง” มานับพร้อมกัน')}
+function nxBeat(n){$('stage').style.setProperty('--nq',Math.min(.9,(60-n)*.015).toFixed(3));
+  $('big').setAttribute('aria-live',n<=10||n%10===0?'assertive':'off');
+  $('cue').textContent=n<=10?'นับพร้อมกัน!':!S.sound&&n>20?'แตะปุ่มลำโพง เปิดเสียงไว้รอฉลอง':n>30?'อีกไม่ถึงนาที ชวนคนข้าง ๆ มานับด้วยกัน':'เตรียมตัวนับพร้อมกัน';
+  if(still||view!=='countdown'||LG.on)return;
+  $('big').animate?.([{scale:n<=10?1.32:1.07,opacity:n<=10?.4:.8},{scale:1,opacity:1}],{duration:n<=10?520:320,easing:'cubic-bezier(.2,1.3,.4,1)'});
+  if(n<=10){for(const x of[.14,.86])launch(W*x,H*rnd1(.4,.56),{big:false,k:n%2?'ring':'peony'});if(n<=5)launch(W*rnd1(.35,.65),H*.5,{big:false,k:'glitter'});nxLight(W/2,H*.3,'#ffcf33',H*.45)}}
 
 const lamp=(()=>{const c=document.createElement('canvas');c.width=96;c.height=120;const g=c.getContext('2d'),r=g.createRadialGradient(48,66,4,48,62,48);r.addColorStop(0,'rgb(255 214 120/.75)');r.addColorStop(1,'rgb(255 170 70/0)');g.fillStyle=r;g.fillRect(0,0,96,120);const l=g.createLinearGradient(0,28,0,92);l.addColorStop(0,'#ffb347');l.addColorStop(.7,'#ffe08a');l.addColorStop(1,'#fff5d0');g.fillStyle=l;g.beginPath();g.moveTo(34,34);g.quadraticCurveTo(48,22,62,34);g.lineTo(67,86);g.quadraticCurveTo(48,93,29,86);g.closePath();g.fill();g.fillStyle='#ff7a2f';g.beginPath();g.ellipse(48,86,8,3.4,0,0,T2);g.fill();return c})();
 function fete(t,dt){
   if(LG.on){nextAuto=t+1500;lamps=[];nxJets=[];return}
   if(party&&t>nextWave){const n=waves.length;nextWave=t+pace()[1];waves[waveAt++%n]()}
-  if(party&&t>nextLamp&&lamps.length<(W<600?12:22)){nextLamp=t+rnd1(500,1500);lamps.push({x:rnd1(.04,.96)*W,y:H*.86,s:rnd1(.32,.8),v:rnd1(16,34),p:rnd1(0,T2)})}
+  if((party||nxEve)&&t>nextLamp&&lamps.length<(W<600?12:22)){nextLamp=t+rnd1(500,1500);lamps.push({x:rnd1(.04,.96)*W,y:H*.86,s:rnd1(.32,.8),v:rnd1(16,34),p:rnd1(0,T2)})}
   lamps=lamps.filter(q=>{q.y-=q.v*dt*(.6+q.s);q.p+=dt*.8;const w=96*q.s,h=120*q.s,a=Math.min(1,(H*.86-q.y)/60,(q.y+h)/90);if(a<=0&&q.y<0)return false;cx.globalAlpha=Math.max(0,a);cx.drawImage(lamp,q.x+Math.sin(q.p)*9-w/2,q.y-h/2,w,h);return true});cx.globalAlpha=1}
 /* กระดาษสีโปรยทับทุกหน้า */
 const cf=$('conf'),cc=cf.getContext('2d');let bits=[],cfOn=false,cfLast=0,nextPuff=0,rainTo=0,emo=null;
@@ -1060,19 +1080,20 @@ $('snd').onclick=()=>{S.sound=!S.sound;if(!S.sound)hush();audio();sndUI();beep(6
 
 /* ---------- นาฬิกา ---------- */
 let reh=0,lastBig=null;const two=n=>String(n).padStart(2,'0');
-function big(n){if(n===lastBig)return;lastBig=n;$('big').textContent=n;document.querySelector('#tt .be1').textContent=BE-(new Date().getMonth()||reh?1:0);$('tt').querySelector('b').innerHTML=[...`23:59:${two(60-n)}`].map(c=>`<i${c===':'?' class="c"':''}>${c}</i>`).join('');beep(n>3?520:780)}
-function mode(m){const s=$('stage');const was=s.dataset.m;if(was===m)return;s.dataset.m=m;if(m!=='clock'&&$('lg').open&&!reh)$('lg').close();show=m==='happy'?1:0;feast(!!show,was==='ten');if(!show)hush();if(m!=='ten')lastBig=null}
+function big(n){if(n===lastBig)return;lastBig=n;$('big').textContent=n;document.querySelector('#tt .be1').textContent=BE-(new Date().getMonth()||reh?1:0);$('tt').querySelector('b').innerHTML=[...`23:59:${two(60-n)}`].map(c=>`<i${c===':'?' class="c"':''}>${c}</i>`).join('');if(n<=10)beep(n>3?520:780);else if(S.sound&&ac)tone1(n%10?300:440,ac.currentTime,n%10?.07:.3,n%10?.05:.16);nxBeat(n)}
+function mode(m){const s=$('stage');const was=s.dataset.m;if(was===m)return;s.dataset.m=m;if(m!=='clock'&&$('lg').open&&!reh)$('lg').close();show=m==='happy'?1:0;feast(!!show,was==='ten');nxEveSet(m==='ten');if(!show)hush();if(m!=='ten')lastBig=null}
 function tick(){
   const now=new Date(),n=+now;
+  if(reh&&new Date(now.getFullYear()+1,0,1)-n<=60000){stop();mode('clock')}
   if(reh){const l=Math.ceil((reh-n)/1000);if(l>0){mode('ten');big(l);return}if(n<reh+60000){mode('happy');awake(view==='countdown');return}stop()}
   const y=now.getFullYear();
   if(now.getMonth()===0&&now.getDate()<=3){setBE(y);mode('happy');show=age()<3600?1:0;if(!reh)$('reh').textContent='ฉลองอีกครั้ง';awake(view==='countdown'&&age()<900);return}
   setBE(y+1);const ms=new Date(y+1,0,1)-now;awake(view==='countdown'&&ms<900000);
-  if(ms<=10000){mode('ten');big(Math.ceil(ms/1000));return}
+  if(ms<=60000){mode('ten');big(Math.ceil(ms/1000));return}
   mode('clock');let s=Math.floor(ms/1000);const d=Math.floor(s/86400);s%=86400;
   $('cd').textContent=d;$('chh').textContent=two(Math.floor(s/3600));$('cm').textContent=two(Math.floor(s%3600/60));$('cs').textContent=two(s%60)}
 function stop(){reh=0;nxShut();$('reh').textContent='ซ้อมนับ'}
-$('reh').onclick=()=>{if(reh)stop();else{audio();reh=Date.now()+10000;$('reh').textContent='หยุดซ้อม'}tick()};
+$('reh').onclick=()=>{if(reh)stop();else{audio();reh=Date.now()+nxPrac*1000;$('reh').textContent='หยุดซ้อม'}tick()};
 
 /* ---------- สุ่มชื่อ ---------- */
 const star=(()=>{const p=(r,i)=>{const a=(i*36-90)*Math.PI/180;return(50+r*Math.cos(a)).toFixed(1)+' '+(52+r*Math.sin(a)).toFixed(1)};let o='',f='';for(let i=0;i<10;i++){o+=(i?'L':'M')+p(i%2?21:47,i);if(i%2===0)f+=`M50 52L${p(47,i)}L${p(21,i+1)}Z`}return{o:o+'Z',f}})();
@@ -1655,7 +1676,7 @@ function lgMsg(t,big,ms=900){const m=$('g-m');clearTimeout(LG.mt);m.className=bi
 const lgMul=c=>c>=20?4:c>=12?3:c>=5?2:1;
 function lgHud(k){const s=$('g-s');s.textContent=LG.s.toLocaleString('en');if(k){s.className='';void s.offsetWidth;s.className=k}const m=lgMul(LG.c)*(LG.hot?2:1);$('g-c').textContent=LG.c>1?`คอมโบ ${LG.c}${m>1?`  ×${m}`:''}`:m>1?`×${m}`:''}
 function lgStart(){
-  const n=new Date(),ms=new Date(n.getFullYear()+1,0,1)-n;if(ms<75000){lgTip('อีกแป๊บเดียวจะปีใหม่แล้ว รอฉลองก่อนค่อยเล่น');return}
+  const n=new Date(),ms=new Date(n.getFullYear()+1,0,1)-n;if(ms<130000){lgTip('อีกแป๊บเดียวจะปีใหม่แล้ว รอฉลองก่อนค่อยเล่น');return}
   if($('lg').open)$('lg').close();if(location.hash&&location.hash!=='#countdown')location.hash='#countdown';if(reh){stop();tick()}hush();audio();lgo();
   Object.assign(LG,{on:true,ready:false,pause:false,s:0,c:0,best:0,hit:0,bad:0,add:0,left:LGD,hot:false,L:[],P:[],F:[],next:0,lastX:.5,seq:0,goal:LG.dare?lgBeat:0,rec:lgo().top[0]?.s||0,passed:false,broke:false,run:(LG.run||0)+1,tk:99,gold:0,tm:0,shake:0});
   document.body.classList.add('play');$('stage').dataset.play=1;gcv.hidden=$('ghud').hidden=$('g-c').hidden=$('g-m').hidden=false;cf.style.opacity=0;for(const k in LK)lgSprite(k);lgSize();lgHud();lgBar();lgSnd();
