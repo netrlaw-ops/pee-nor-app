@@ -153,14 +153,16 @@ body.play nav{display:none}
 #g-fx::after{box-shadow:inset 0 0 64px 10px rgb(255 120 60/.85)}
 #g-fx.m2::before{opacity:.45}
 #g-fx.m3::before{opacity:.85}
-#g-fx.m4::before{opacity:1}
+#g-fx:is(.m4,.m5)::before{opacity:1}
 #g-fx.m4::after{opacity:.5}
+#g-fx.m5::after{opacity:.9}
 #g-fx.hot::after{opacity:.8;animation:fxhot 1.2s ease-in-out infinite}
 @keyframes fxhot{50%{opacity:.35}}
 #g-c{transition:color .2s,font-size .2s}
 #g-c[data-f="2"]{color:#ffe04a;font-size:32px}
 #g-c[data-f="3"]{color:#ffc23d;font-size:37px}
 #g-c[data-f="4"]{color:#fff27a;font-size:43px;text-shadow:0 3px 0 #b00d28,0 0 18px #ff7a3a}
+#g-c[data-f="5"]{color:#fff;font-size:47px;text-shadow:0 3px 0 #b00d28,0 0 14px #ffd23d,0 0 26px #ff4fa0}
 @media (prefers-reduced-motion:reduce){#g-fx.hot::after{animation:none}}
 #g-lv{position:absolute;top:calc(100% + 6px);left:16px;padding:2px 10px;border-radius:12px;background:rgb(74 7 22/.78);color:#ffe04a;font-size:15px;font-weight:700;line-height:1.5;transform-origin:0 50%}
 #lg .ban{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:22px;border:4px solid #ffcf3d;margin:2px 0 10px;background:#d3242f}
@@ -185,6 +187,16 @@ body.play nav{display:none}
 #ctl #lg-b{overflow:visible;padding-left:10px}
 #ctl #lg-b::after{display:none}
 #ctl #lg-b img{height:54px;width:54px;margin:-8px 2px -6px -2px;border-radius:50%;border:3px solid #fff}
+#lg .kinds img{height:78px}
+#lg .kinds{gap:6px;margin:8px 0 12px}
+#lg .kinds li{border-radius:18px;padding:8px 0 9px;background:linear-gradient(#fff1dc,#ffd29a);box-shadow:inset 0 2px 0 rgb(255 255 255/.8),0 3px 0 rgb(74 7 22/.14)}
+#lg .kinds li[data-k=f]{background:linear-gradient(#ffe5e1,#ffaaa0)}
+#lg .kinds li[data-k=g]{background:linear-gradient(#fffad0,#ffd84a)}
+#lg .kinds li[data-k=t]{background:linear-gradient(#e6fff8,#9cecd6)}
+#lg .kinds li[data-k=p]{background:linear-gradient(#f1e6ff,#bd9af7)}
+#lg .kinds .bad b{color:#5a1da0}
+#lg .kinds .tm b{color:#08594a}
+@media (max-width:380px){#lg .kinds{font-size:13px}#lg .kinds img{height:68px}}
 /* โชว์เที่ยงคืน: ฟ้ามืดลงให้พลุเรืองแสง */
 #night{position:absolute;inset:0;opacity:0;transition:opacity 1.4s;pointer-events:none;background:radial-gradient(1.6px 1.6px at 50% 50%,#fff,transparent) 12px 20px/97px 113px,radial-gradient(1.2px 1.2px at 50% 50%,#ffe9b8,transparent) 40px 60px/71px 89px,linear-gradient(#070417,#190a3a 42%,#4c1450 68%,#a8323f 86%)}
 #night{background:radial-gradient(1.6px 1.6px at 50% 50%,#fff,transparent) 12px 20px/97px 113px,radial-gradient(1.2px 1.2px at 50% 50%,#ffe9b8,transparent) 40px 60px/71px 89px,linear-gradient(#070417,#190a3a 42%,#4c1450 68%,color-mix(in srgb,var(--s2) 55%,#4c1450) 86%)}
@@ -677,7 +689,7 @@ dialog::backdrop{background:rgba(58,4,16,.82)}
 <dialog class="sheet" id="lg" aria-labelledby="lg-t">
   <div class="hd"><h2 id="lg-t">เกมสอยโคมลอย</h2><button class="x" data-x aria-label="ปิด"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="goal" id="lg-goal" hidden></div>
-  <div id="lg-in"><img class="ban" src="play.jpg" alt="น้องแกะกระโดดสอยโคมลอย" width="960" height="540" onerror="this.remove()"><ul class="kinds"><li data-k="o"><b>+10</b>โคมส้ม</li><li data-k="f"><b>+20</b>โคมแดง</li><li data-k="g"><b>+50</b>โคมทอง</li><li data-k="t" class="tm"><b>+3 วิ</b>โคมเวลา</li><li data-k="p" class="bad"><b>−30</b>โคมม่วง</li></ul><p>แตะโคมให้ทันใน 40 วินาที สอยติดกันคะแนนคูณได้ถึง 4 เท่า แตะพลาดหรือโดนโคมม่วง คอมโบหลุด <b>ยิ่งคะแนนสูง โคมยิ่งเร็ว ⚡</b></p></div>
+  <div id="lg-in"><img class="ban" src="play.jpg" alt="น้องแกะกระโดดสอยโคมลอย" width="960" height="540" onerror="this.remove()"><ul class="kinds"><li data-k="o"><b>+10</b>โคมส้ม</li><li data-k="f"><b>+20</b>โคมแดง</li><li data-k="g"><b>+50</b>โคมทอง</li><li data-k="t" class="tm"><b>+3 วิ</b>โคมเวลา</li><li data-k="p" class="bad"><b>−30</b>โคมม่วง</li></ul><p>แตะโคมให้ทันใน 40 วินาที สอยติดกันคะแนนคูณได้ถึง 5 เท่า แตะพลาดหรือโดนโคมม่วง คอมโบหลุด <b>ยิ่งคะแนนสูง โคมยิ่งเร็ว โคมม่วงยิ่งเยอะ ⚡</b></p></div>
   <div id="lg-out" hidden><p id="g-ti"></p><p id="g-sc">0</p><p id="g-de"></p></div>
   <form id="g-post" hidden><label for="g-name">ขึ้นบอร์ดรวมด้วยชื่อ</label><div><input id="g-name" maxlength="16" autocomplete="off" placeholder="ชื่อเล่น"><button id="g-put">ขึ้นบอร์ด</button></div><small>ทุกคนที่เปิดแอพจะเห็นชื่อนี้ ใช้ชื่อเล่นก็พอ</small></form>
   <p id="g-say" role="status"></p>
@@ -1723,6 +1735,8 @@ const lgSp={};function lgSprite(k){if(lgSp[k])return lgSp[k];const{c:q,g:gl}=LK[
   else if(k==='f'){ln([66,102],[80,108],[66,114]);ln([134,102],[120,108],[134,114]);g.beginPath();g.ellipse(100,134,9,11,0,0,7);g.fill()}
   else{arc(78,108,9,Math.PI,0);arc(122,108,9,Math.PI,0);arc(100,118,15,.25,Math.PI-.25);g.fillStyle='#ff7d5c';g.globalAlpha=.55;dot(62,126,8);dot(138,126,8);g.globalAlpha=1}
   return lgSp[k]=c}
+/* ภาพโคมชุดใหม่ ถ้าโหลดไม่ได้ใช้โคมเดิมที่วาดด้วยโค้ด */
+const lgArt=new Image();lgArt.onload=()=>{try{'ofgtp'.split('').forEach((k,i)=>{const c=document.createElement('canvas');c.width=320;c.height=400;const g=c.getContext('2d'),r=g.createRadialGradient(160,186,30,160,186,160),gl=LK[k].g;r.addColorStop(0,`rgb(${gl}/.7)`);r.addColorStop(1,`rgb(${gl}/0)`);g.fillStyle=r;g.fillRect(0,0,320,400);g.drawImage(lgArt,i*320,0,320,400,0,0,320,400);lgSp[k]=c});document.querySelectorAll('#lg .kinds [data-k] img').forEach(e=>e.src=lgSprite(e.parentNode.dataset.k).toDataURL())}catch{}};lgArt.src='lantern.webp';
 /* เสียง: ระนาดห้าเสียงไล่สูงตามคอมโบ ฉิ่งฉับเป็นจังหวะ */
 const PEN=[262,294,330,392,440,523,587,659,784,880,1047,1175,1319,1568];
 function lgS(f,d,v=.2,ty='triangle',at=0,f2=0){if(!lgo().snd||!ac)return;const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0006,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.03)}
@@ -1734,10 +1748,10 @@ const gcv=$('gcv'),gx=gcv.getContext('2d');let gW=0,gH=0;
 function lgSize(){const r=$('stage').getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(!r.width)return;gW=r.width;gH=r.height;gcv.width=gW*d;gcv.height=gH*d;gx.setTransform(d,0,0,d,0,0)}
 new ResizeObserver(()=>LG.on&&lgSize()).observe($('stage'));
 function lgMsg(t,big,ms=900){const m=$('g-m');clearTimeout(LG.mt);m.className=big?'n':'';m.innerHTML='';if(!t)return;const s=document.createElement('span');s.textContent=t;m.append(s);if(ms)LG.mt=setTimeout(()=>m.innerHTML='',ms)}
-const lgMul=c=>c>=20?4:c>=12?3:c>=5?2:1;
-/* ยิ่งคะแนนสูง โคมยิ่งลอยเร็วและมาถี่ขึ้น 5 ระดับ ระดับไม่ลดเมื่อคะแนนถูกหัก */
-const LGV=[700,1600,2800,4200,6000],lgUp=()=>{const v=LGV.filter(x=>LG.s>=x).length;if(v>LG.lv){LG.lv=v;lgLv();lgMsg('เร็วขึ้น!',false,700);[0,3,5,8].forEach((k,i)=>lgS(PEN[k+3],.13,.09,'square',i*.055));fx('up',v)}};
-const lgLv=()=>{const e=$('g-lv');e.hidden=!LG.lv;e.textContent='⚡'.repeat(LG.lv)+(LG.lv===5?' เร็วสุด':'');if(LG.lv&&!still)e.animate([{scale:1.7},{scale:1}],{duration:380,easing:'cubic-bezier(.2,1.6,.4,1)'})};
+const lgMul=c=>c>=50?5:c>=20?4:c>=12?3:c>=5?2:1;
+/* ยิ่งคะแนนสูง โคมยิ่งลอยเร็ว มาถี่ และโคมม่วงมากขึ้น 7 ระดับ ระดับไม่ลดเมื่อคะแนนถูกหัก */
+const LGV=[500,1200,2200,3400,4800,6400,8200],lgUp=()=>{const v=LGV.filter(x=>LG.s>=x).length;if(v>LG.lv){LG.lv=v;lgLv();lgMsg('เร็วขึ้น!',false,700);[0,3,5,8].forEach((k,i)=>lgS(PEN[k+3],.13,.09,'square',i*.055));fx('up',v)}};
+const lgLv=()=>{const e=$('g-lv');e.hidden=!LG.lv;e.textContent='⚡'.repeat(LG.lv)+(LG.lv===7?' เร็วสุด':'');if(LG.lv&&!still)e.animate([{scale:1.7},{scale:1}],{duration:380,easing:'cubic-bezier(.2,1.6,.4,1)'})};
 function lgHud(k){const s=$('g-s');s.textContent=LG.s.toLocaleString('en');if(k){s.className='';void s.offsetWidth;s.className=k}const m=lgMul(LG.c)*(LG.hot?2:1);$('g-c').textContent=LG.c>1?`คอมโบ ${LG.c}${m>1?`  ×${m}`:''}`:m>1?`×${m}`:''}
 function lgStart(){
   const n=new Date(),ms=new Date(n.getFullYear()+1,0,1)-n;if(ms<130000){lgTip('อีกแป๊บเดียวจะปีใหม่แล้ว รอฉลองก่อนค่อยเล่น');return}
@@ -1748,12 +1762,12 @@ function lgStart(){
   setTimeout(()=>{if(!LG.on||LG.run!==id)return;lgMsg(LG.goal?`เป้า ${LG.goal.toLocaleString('en')}`:'สอยเลย!');lgWood(PEN[8],.26);LG.ready=true;LG.t0=performance.now();lgMusic(true)},2400);
   LG.lt=performance.now();requestAnimationFrame(lgTick)}
 function lgSpawn(q){
-  const r=Math.random(),late=LG.seq>4;let k='o';const bad=late?.13+.15*q:0,two=LG.L.slice(-2).every(x=>x.k==='p')&&LG.L.length>1;
-  if(r<bad&&!two)k='p';else if(late&&(r>.945||(q>.45&&!LG.gold)||(q>.8&&LG.gold<2)))k='g';else if(late&&LG.tm<3&&LG.add<9&&r>.9)k='t';else if(r>.62-.12*q)k='f';
+  const r=Math.random(),late=LG.seq>4;let k='o';const bad=late?.13+.15*q+.012*LG.lv:0,two=LG.L.slice(-2).every(x=>x.k==='p')&&LG.L.length>1;
+  if(r<bad&&!two)k='p';else if(late&&LG.gold<8&&(r>.945||(q>.45&&!LG.gold)||(q>.8&&LG.gold<2)))k='g';else if(late&&LG.tm<3&&LG.add<9&&r>.9)k='t';else if(r>.62-.12*q)k='f';
   if(k==='g')LG.gold++;if(k==='t')LG.tm++;LG.seq++;
   let x;do x=.09+Math.random()*.82;while(Math.abs(x-LG.lastX)<.16);LG.lastX=x;
   const base=Math.max(58,Math.min(96,Math.min(gW,gH)*.175)),s=(k==='f'?.78:k==='g'?.86:k==='p'?1.02:1)*rnd1(.93,1.07);
-  LG.L.push({k,x:x*gW,y:gH+60,w:base*s,v:gH*(.185+.17*q+Math.random()*.06)*(k==='f'?1.35:k==='g'?1.55:k==='t'?1.2:1),a:rnd1(8,26)*(k==='g'?1.8:1),p:rnd1(0,T2),q:rnd1(1.2,2.4)})}
+  LG.L.push({k,x:x*gW,y:gH+60,w:base*s,v:gH*(.185+.17*q+Math.random()*.06)*(k==='f'?1.35:k==='g'?1.55:k==='t'?1.2:1),a:rnd1(8,26)*(k==='g'?1.8:1)*(1+.12*LG.lv),p:rnd1(0,T2),q:rnd1(1.2,2.4)})}
 function lgFloat(x,y,t,c,s=30){const e=t.length>5?86:46;LG.F.push({x:Math.max(e,Math.min(gW-e,x)),y,t,c,s,l:1})}
 function lgPop(o,n){const c=LK[o.k].c;for(let i=0;i<n;i++){const a=Math.random()*T2,v=rnd1(60,250);LG.P.push({x:o.x,y:o.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,l:1,d:rnd1(1.3,2.2),c:c[i%3],r:rnd1(2.5,5.5)})}if(LG.P.length>320)LG.P.splice(0,LG.P.length-320)}
 function lgHit(x,y){
@@ -1796,11 +1810,11 @@ function lgEnd(){const o=lgo();lgOff();[9,8,7,8,9,10].forEach((i,j)=>lgWood(PEN[
   const me={n:o.name||'',s:LG.s,c:LG.best,d:Date.now()};LG.me=null;if(me.s>0){o.top.push(me);o.top.sort((a,b)=>b.s-a.s||a.d-b.d);o.top=o.top.slice(0,10);if(o.top.includes(me))LG.me=me;save()}
   LG.rank=LG.me?o.top.indexOf(me)+1:0;lgOpen(true);if(LG.rank===1||LG.passed){lgWin();if(!still){puff(90);if(!party){waves[7]();wake()}}}}
 const lgTip=t=>$('lg-tip').textContent=t;
-const LT=[[0,'ลองใหม่อีกสักรอบ'],[200,'เริ่มจับจังหวะได้แล้ว'],[700,'มือไวใช้ได้เลย'],[1500,'นักสอยโคมตัวจริง'],[2800,'เจ้าแห่งท้องฟ้า'],[4500,'ตำนานโคมทอง']];
+const LT=[[0,'ลองใหม่อีกสักรอบ'],[300,'เริ่มจับจังหวะได้แล้ว'],[1000,'มือไวใช้ได้เลย'],[2200,'นักสอยโคมตัวจริง'],[3800,'ยอดฝีมือสอยโคม'],[5500,'เจ้าแห่งท้องฟ้า'],[7500,'ตำนานโคมทอง'],[10000,'เทพเจ้าโคมลอย']],LTn=()=>{const n=LT.find(x=>LG.s<x[0]);return n?` · อีก ${(n[0]-LG.s).toLocaleString('en')} คะแนน ได้ฉายา “${n[1]}”`:''};
 function lgOpen(out){const o=lgo(),d=$('lg');$('lg-in').hidden=!!out;$('lg-out').hidden=!out;lgTip('');
   $('lg-t').textContent=out?'หมดเวลา':'เกมสอยโคมลอย';$('g-go').textContent=out?'เล่นอีกครั้ง':'เริ่มเล่น';$('g-dare').textContent=out&&LG.s?'ท้าเพื่อน':'ชวนมาแข่ง';
   const gb=$('lg-goal');gb.hidden=!(LG.dare&&lgBeat);gb.innerHTML='';if(!gb.hidden){const b=document.createElement('b');b.textContent=lgBeat.toLocaleString('en');b.style.fontSize='26px';gb.append(out?(LG.passed?'ชนะคำท้า ':'ยังไม่ผ่านคำท้า '):'มีคำท้ามา ทำให้เกิน ',b,' คะแนน')}
-  if(out){$('g-ti').textContent=LT.filter(x=>LG.s>=x[0]).at(-1)[1]+(LG.rank===1&&o.top.length>1?' อันดับ 1!':'');$('g-de').textContent=`สอยได้ ${LG.hit} โคม · คอมโบสูงสุด ${LG.best} · โดนโคมม่วง ${LG.bad}`;
+  if(out){$('g-ti').textContent=LT.filter(x=>LG.s>=x[0]).at(-1)[1]+(LG.rank===1&&o.top.length>1?' อันดับ 1!':'');$('g-de').textContent=`สอยได้ ${LG.hit} โคม · คอมโบสูงสุด ${LG.best} · โดนโคมม่วง ${LG.bad}${LTn()}`;
     const e=$('g-sc'),t0=performance.now(),to=LG.s;if(still||!to)e.textContent=to.toLocaleString('en');else{const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/900));e.textContent=Math.round(to*(1-(1-k)**3)).toLocaleString('en');if(k<1&&d.open)requestAnimationFrame(f);else e.textContent=to.toLocaleString('en')};requestAnimationFrame(f)}}
   lbSay('');if(out){LG.posted=false;$('g-name').value=o.name||''}LG.tab??='all';lgTable(out);if(!d.open)d.showModal();clearInterval(lbT);if(lbOn){lbLoad();lbT=setInterval(()=>{if(!d.open){clearInterval(lbT);return}if(!document.hidden&&LG.tab!=='me')lbLoad()},20000)}d.scrollTop=0;$('g-go').focus({preventScroll:true})}
 const medal=i=>['🥇','🥈','🥉'][i]||i+1;
@@ -1838,7 +1852,7 @@ const fxGl={};function fxG(c){if(fxGl[c])return fxGl[c];const v=document.createE
 const fxC=['#ffe04a','#ff9ad5','#8ff0ff','#a8ff9a','#ffb03a','#fff5e6'],fxAdd=o=>{if(FX.A.length<300*FX.q)FX.A.push({l:1,t:0,...o})};
 const fxStars=(x,y,n,c,v0,v1,o)=>{n=Math.ceil(n*FX.q);for(let i=0;i<n;i++){const a=fxR(0,T2),v=fxR(v0,v1);fxAdd({k:'s',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,g:260,d:fxR(1.1,1.9),r:fxR(9,17),c:c[i%c.length],a:fxR(0,6),w:fxR(-6,6),...o})}};
 const fxBoom=(x,y,c,at=0)=>{const n=Math.ceil(24*FX.q),R=fxR(150,230);fxAdd({k:'g',x,y,r:90,c,d:3,at,back:1});for(let i=0;i<n;i++){const a=i/n*T2,v=R*(i%2?1:.62);fxAdd({k:'s',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:70,dr:1.7,d:.85,r:i%2?11:8,c:i%2?c:'#fff5e6',a:a,w:2,at,back:1})}};
-const fxSay={10:'เยี่ยม!',15:'สุดยอด!',25:'ไฟลุก!',30:'เก่งมาก!',40:'เทพสอยโคม!',50:'ตำนาน!'};
+const fxSay={10:'เยี่ยม!',15:'สุดยอด!',25:'ไฟลุก!',30:'เก่งมาก!',40:'เทพสอยโคม!',50:'ตำนาน ×5!'};
 const fxDo={
  start(){FX.A=[];FX.q=still?.35:FX.slow?.25:1;FX.f=.016;FX.lv='';const a=$('stage').getBoundingClientRect(),b=$('g-s').getBoundingClientRect();FX.tx=b.left-a.left+b.width/2;FX.ty=b.top-a.top+b.height/2;fxEl.hidden=!!FX.slow;fxEl.className='';delete $('g-c').dataset.f},
  stop(){FX.A=[];fxEl.hidden=true;fxEl.className=''},
@@ -1854,10 +1868,16 @@ const fxDo={
  bad(b){fxStars(b.sx,b.y,10,['#a56bff','#5a2aa8'],60,210,{g:-60,r:14,d:1.3});fxAdd({k:'g',x:b.sx,y:b.y,r:b.w*1.9,c:'#7a3fd0',d:2.4});if(!still)fxEl.animate([{boxShadow:'inset 0 0 70px 14px rgb(110 50 200/.75)',opacity:1},{boxShadow:'inset 0 0 70px 14px rgb(110 50 200/0)',opacity:1}],{duration:480,easing:'ease-out'})},
  back(dt,t){FX.f+=(dt-FX.f)*.06;if(FX.f>.0265&&FX.q>.25){FX.q=.25;FX.slow=true;fxEl.hidden=true}else if(FX.f>.0205&&FX.q>.5)FX.q=.5;
   const lv=(LG.hot?'hot ':'')+'m'+lgMul(LG.c);if(lv!==FX.lv){FX.lv=lv;fxEl.className=lv;$('g-c').dataset.f=lgMul(LG.c)}
-  if(!still){for(const o of LG.L)if(o.sx&&(o.k==='g'||o.k==='t')&&fxR()<dt*20*FX.q)fxAdd({k:'s',x:o.sx+fxR(-.4,.4)*o.w,y:o.y+o.w*.7,vx:fxR(-14,14),vy:fxR(10,50),g:40,d:1.7,r:fxR(6,10),c:o.k==='g'?'#ffe04a':'#8df0d8',a:fxR(0,6),w:3,back:1});
+  if(FX.q>.3)for(const o of LG.L)if(o.sx)fxAura(o,t);
+  if(!still){for(const o of LG.L)if(o.sx&&(o.k==='f'||o.k==='p')&&fxR()<dt*9*FX.q)fxAdd(o.k==='f'?{k:'e',x:o.sx+fxR(-.2,.2)*o.w,y:o.y+o.w*.8,vx:fxR(-18,18),vy:fxR(20,70),g:0,d:2.2,r:fxR(5,9),c:'#ffb03a',back:1}:{k:'e',x:o.sx+fxR(-.4,.4)*o.w,y:o.y+fxR(-.2,.7)*o.w,vx:fxR(-12,12),vy:fxR(-50,-10),g:0,d:1.5,r:fxR(10,18),c:'#a45cff',back:1});
+   for(const o of LG.L)if(o.sx&&(o.k==='g'||o.k==='t')&&fxR()<dt*20*FX.q)fxAdd({k:'s',x:o.sx+fxR(-.4,.4)*o.w,y:o.y+o.w*.7,vx:fxR(-14,14),vy:fxR(10,50),g:40,d:1.7,r:fxR(6,10),c:o.k==='g'?'#ffe04a':'#8df0d8',a:fxR(0,6),w:3,back:1});
    if(LG.hot&&fxR()<dt*16*FX.q)fxAdd({k:'e',x:fxR(0,gW),y:gH+6,vx:fxR(-16,16),vy:-fxR(150,300),g:0,d:.55,r:fxR(7,13),c:fxR()<.5?'#ffb03a':'#ff7a4a',back:1})}
   fxDraw(dt,1)},
  front(dt){fxDraw(dt,0)}};
+function fxAura(o,t){const w=o.w,f=.75+.25*Math.sin(t/70+o.p*9),x=o.sx,y=o.y;gx.save();gx.globalCompositeOperation='lighter';
+  if(o.k==='g'){gx.translate(x,y);gx.rotate(still?0:t/900);gx.fillStyle='#ffd23d';for(let i=0;i<8;i++){gx.rotate(Math.PI/4);gx.globalAlpha=.2;gx.beginPath();gx.moveTo(-w*.1,0);gx.lineTo(-w*.3,-w*1.55);gx.lineTo(w*.3,-w*1.55);gx.lineTo(w*.1,0);gx.fill()}gx.setTransform(gcv.width/gW,0,0,gcv.height/gH,0,0)}
+  const c=o.k==='g'?'#ffd23d':o.k==='p'?'#8a3df0':o.k==='t'?'#5ff0d0':o.k==='f'?'#ff5a3a':'#ff9a3a',r=w*(o.k==='g'?1.5:1.15);gx.globalAlpha=.3+.12*f;gx.drawImage(fxG(c),x-r,y-r,r*2,r*2);
+  const z=w*.42*f;gx.globalAlpha=.75;gx.drawImage(fxG(o.k==='p'?'#c27bff':'#ffb347'),x-z,y+w*.62-z,z*2,z*2.3);gx.restore()}
 function fxDraw(dt,back){
   FX.A=FX.A.filter(p=>{if(!!p.back!==!!back)return true;if(p.at>0){p.at-=dt;return true}p.l-=dt*p.d;if(p.l<=0)return false;const u=1-p.l;gx.save();
    if(p.k==='f'){const e=u*u,i=1-e;p.x=i*i*p.x0+2*i*e*p.cx+e*e*FX.tx;p.y=i*i*p.y0+2*i*e*p.cy+e*e*FX.ty}
