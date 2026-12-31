@@ -1086,15 +1086,8 @@ const scenes={
  mosque:()=>town+gp(600,650,1.02,mp([-172,-122,122,172],(x,i)=>re(x-8,i%3?-190:-160,16,i%3?190:160,CR)+pa(`M${x-13} ${i%3?-190:-160}H${x+13}V${i%3?-198:-168}H${x-13}ZM${x-9} ${i%3?-198:-168}C${x-14} ${i%3?-216:-186} ${x-4} ${i%3?-222:-192} ${x} ${i%3?-238:-208}C${x+4} ${i%3?-222:-192} ${x+14} ${i%3?-216:-186} ${x+9} ${i%3?-198:-168}Z`,GO))+re(-150,-84,300,84,CR)+ha('M-72 -96C-86 -156 -30 -180 0 -224C30 -180 86 -156 72 -96Z',GO)+re(-80,-98,160,16,CR)+st('M0 -224V-246',GO,4)+mp([-116,-76,76,116],x=>pa(`M${x-14} 0V-38C${x-14} -54 ${x-6} -60 ${x} -68C${x+6} -60 ${x+14} -54 ${x+14} -38V0Z`,mi))+pa('M-28 0V-46C-28 -68 -12 -76 0 -90C12 -76 28 -68 28 -46V0Z',ne)+gp(-100,-84,.42,pa('M-72 0C-86 -56 -30 -80 0 -118C30 -80 86 -56 72 0Z',GO))+gp(100,-84,.42,pa('M-72 0C-86 -56 -30 -80 0 -118C30 -80 86 -56 72 0Z',GO)))+palm(360,654,1,1)+palm(850,654,1.05,-1)+re(0,648,1200,14,ba)+sea(660)};
 let prov=provs[0],started=false;
 function setProv(p){prov=p;const s=$('stage').style,z=zone[p.z];['s0','s1','s2','tn','far','mid','near','bank','w0','w1'].forEach((k,i)=>s.setProperty('--'+k,z[i+1]));$('scene').innerHTML=scenes[p.m](p.z);$('spot').textContent=p.c;if(started){thumbs();paint()}}
-/* ฉากเปลี่ยนเองตามตำแหน่งที่เปิด ถ้าใช้ตำแหน่งไม่ได้จะเป็นฉากกรุงเทพฯ */
-const nearest=(a,b)=>{const c=Math.cos(a*Math.PI/180),d=p=>Math.hypot(p.a-a,(p.b-b)*c),t=provs.filter(p=>p.z!=='O').reduce((x,y)=>d(y)<d(x)?y:x);return d(t)<1.6?t:provs.at(-1)};
-const locate=()=>new Promise(ok=>navigator.geolocation.getCurrentPosition(g=>{const p=nearest(g.coords.latitude,g.coords.longitude);S.prov={n:p.n,by:'gps',at:Date.now()};save();setProv(p);ok(true)},()=>ok(false),{timeout:12000,maximumAge:6e5}));
-async function placeStart(){
-  const got=S.prov?.by==='gps'?S.prov:null;setProv(provs.find(p=>p.n===got?.n)||provs[0]);
-  let st='prompt';try{st=(await navigator.permissions.query({name:'geolocation'})).state}catch{}
-  if(st==='denied'||!navigator.geolocation)return;
-  /* เครื่องที่ถามสิทธิ์ทุกครั้ง ไม่ต้องถามซ้ำภายใน 12 ชั่วโมง */
-  if(st==='granted'||!(Date.now()-got?.at<432e5))locate()}
+/* ไม่ขอสิทธิ์ตำแหน่ง: เปิดมาเป็นฉากกรุงเทพฯ ส่วนเครื่องที่เคยอนุญาตไว้ใช้จังหวัดที่จำไว้ในเครื่อง */
+function placeStart(){setProv(provs.find(p=>S.prov?.by==='gps'&&p.n===S.prov.n)||provs[0])}
 
 /* ---------- เสียง ---------- */
 let ac=null,lastBoom=0;
